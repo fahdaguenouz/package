@@ -1,0 +1,20 @@
+{
+  "appTitle": "Secure Notes",
+  "notes": "Notes",
+  "addNote": "Add Note",
+  "editNote": "Edit Note",
+  "title": "Title",
+  "description": "Description",
+  "save": "Save",
+  "delete": "Delete",
+  "deleteAll": "Delete All",
+  "titleRequired": "Title is required",
+  "descriptionRequired": "Description is required",
+  "noNotes": "No notes yet. Tap + to add one.",
+  "authenticateTitle": "Authentication Required",
+  "authenticateReason": "Please authenticate to access your secure notes.",
+  "authenticateError": "Authentication failed or not available.",
+  "deleteAllConfirm": "Are you sure you want to delete all notes?",
+  "cancel": "Cancel",
+  "confirm": "Confirm"
+}

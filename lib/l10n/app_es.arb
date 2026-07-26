@@ -1,0 +1,20 @@
+{
+  "appTitle": "Notas Seguras",
+  "notes": "Notas",
+  "addNote": "Añadir Nota",
+  "editNote": "Editar Nota",
+  "title": "Título",
+  "description": "Descripción",
+  "save": "Guardar",
+  "delete": "Eliminar",
+  "deleteAll": "Eliminar Todo",
+  "titleRequired": "El título es obligatorio",
+  "descriptionRequired": "La descripción es obligatoria",
+  "noNotes": "Aún no hay notas. Toca + para añadir una.",
+  "authenticateTitle": "Autenticación Requerida",
+  "authenticateReason": "Por favor, autentícate para acceder a tus notas seguras.",
+  "authenticateError": "La autenticación falló o no está disponible.",
+  "deleteAllConfirm": "¿Estás seguro de que deseas eliminar todas las notas?",
+  "cancel": "Cancelar",
+  "confirm": "Confirmar"
+}
