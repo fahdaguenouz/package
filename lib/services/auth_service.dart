@@ -6,7 +6,10 @@ class AuthService {
 
   static Future<bool> authenticate(String localizedReason) async {
     try {
-      final bool canAuthenticateWithBiometrics = await _auth.canCheckBiometrics;
+      // Check biometrics availability first
+      final List<BiometricType> availableBiometrics = await _auth.getAvailableBiometrics();
+      final bool canAuthenticateWithBiometrics = availableBiometrics.isNotEmpty;
+      
       final bool canAuthenticate =
           canAuthenticateWithBiometrics || await _auth.isDeviceSupported();
 

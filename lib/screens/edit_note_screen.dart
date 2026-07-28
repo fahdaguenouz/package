@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../models/note.dart';
-import '../services/database_helper.dart';
+import 'package:note/note.dart';
+import '../db_instance.dart';
 import '../l10n/app_localizations.dart';
 
 class EditNoteScreen extends StatefulWidget {
@@ -21,7 +21,7 @@ class _EditNoteScreenState extends State<EditNoteScreen> {
   void initState() {
     super.initState();
     _title = widget.note?.title ?? '';
-    _description = widget.note?.description ?? '';
+    _description = widget.note?.body ?? '';
   }
 
   void _saveNote() async {
@@ -31,14 +31,14 @@ class _EditNoteScreenState extends State<EditNoteScreen> {
       final note = Note(
         id: widget.note?.id,
         title: _title,
-        description: _description,
-        displayOrder: widget.note?.displayOrder ?? -1,
+        body: _description,
+        date: DateTime.now().toIso8601String(),
       );
 
       if (widget.note == null) {
-        await DatabaseHelper.instance.addNote(note);
+        await appDb.addNote(note);
       } else {
-        await DatabaseHelper.instance.updateNote(note);
+        await appDb.updateNote(widget.note!, note);
       }
 
       if (mounted) {

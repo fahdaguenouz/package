@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../models/note.dart';
-import '../services/database_helper.dart';
+import 'package:note/note.dart';
+import '../db_instance.dart';
 import 'edit_note_screen.dart';
 import '../l10n/app_localizations.dart';
 
@@ -23,7 +23,7 @@ class _NotesListScreenState extends State<NotesListScreen> {
 
   Future<void> _loadNotes() async {
     setState(() => _isLoading = true);
-    final notes = await DatabaseHelper.instance.getAllNotes();
+    final notes = await appDb.getAllNotes();
     setState(() {
       _notes = notes;
       _isLoading = false;
@@ -52,33 +52,17 @@ class _NotesListScreenState extends State<NotesListScreen> {
     );
 
     if (confirm == true) {
-      await DatabaseHelper.instance.deleteAllNotes();
+      await appDb.deleteAllNotes();
       _loadNotes();
     }
   }
 
-  Future<void> _deleteNote(int id, int index) async {
-    final note = _notes[index];
+  Future<void> _deleteNote(Note noteToRemove, int index) async {
     setState(() {
       _notes.removeAt(index);
     });
     
-    await DatabaseHelper.instance.deleteNote(id);
-    
-    // Refresh to ensure order is maintained or let it be
-    // _loadNotes() might be better if order gets messed up, 
-    // but local remove is smoother.
-  }
-
-  void _onReorder(int oldIndex, int newIndex) {
-    setState(() {
-      if (newIndex > oldIndex) {
-        newIndex -= 1;
-      }
-      final Note item = _notes.removeAt(oldIndex);
-      _notes.insert(newIndex, item);
-    });
-    DatabaseHelper.instance.updateNoteOrder(_notes);
+    await appDb.deleteNote(noteToRemove);
   }
 
   @override
@@ -106,9 +90,8 @@ class _NotesListScreenState extends State<NotesListScreen> {
                     style: const TextStyle(fontSize: 16),
                   ),
                 )
-              : ReorderableListView.builder(
+              : ListView.builder(
                   itemCount: _notes.length,
-                  onReorder: _onReorder,
                   itemBuilder: (context, index) {
                     final note = _notes[index];
                     return Dismissible(
@@ -121,7 +104,7 @@ class _NotesListScreenState extends State<NotesListScreen> {
                         child: const Icon(Icons.delete, color: Colors.white),
                       ),
                       onDismissed: (direction) {
-                        _deleteNote(note.id!, index);
+                        _deleteNote(note, index);
                       },
                       child: Card(
                         margin: const EdgeInsets.symmetric(
@@ -136,7 +119,7 @@ class _NotesListScreenState extends State<NotesListScreen> {
                             overflow: TextOverflow.ellipsis,
                           ),
                           subtitle: Text(
-                            note.description,
+                            note.body,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                           ),
@@ -150,7 +133,6 @@ class _NotesListScreenState extends State<NotesListScreen> {
                               _loadNotes();
                             }
                           },
-                          trailing: const Icon(Icons.drag_handle),
                         ),
                       ),
                     );
